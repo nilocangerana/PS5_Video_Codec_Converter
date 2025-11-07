@@ -37,9 +37,11 @@ class ConversionWorker(QtCore.QThread):
             return 0.0, ffprobe_path
         
         try:
+            startupinfo=self.define_start_info()
+
             result = subprocess.run(
                 [ffprobe_path, "-v", "error", "-show_entries", "format=duration", "-of", "json", path],
-                capture_output=True, text=True
+                capture_output=True, text=True, startupinfo=startupinfo
             )
             info = json.loads(result.stdout)
             return float(info["format"]["duration"]), ffprobe_path
@@ -49,13 +51,15 @@ class ConversionWorker(QtCore.QThread):
     def extract_subtitles(self, input_path, ffmpeg_path, ffprobe_path):
         """Extract the default or first English subtitle as .srt next to the video."""
         base, _ = os.path.splitext(input_path)
-        srt_path = base + "_ps5.srt.srt"
+        srt_path = base + "_ps5.srt"
 
         try:
             # Probe with JSON
+            startupinfo=self.define_start_info()
+
             probe = subprocess.run(
                 [ffprobe_path, "-v", "error", "-print_format", "json", "-show_streams", input_path],
-                capture_output=True, text=True
+                capture_output=True, text=True, startupinfo=startupinfo
             )
             info = json.loads(probe.stdout)
             streams = info.get("streams", [])
@@ -93,7 +97,7 @@ class ConversionWorker(QtCore.QThread):
             # Extract subtitle with conversion
             result = subprocess.run(
                 [ffmpeg_path, "-y", "-i", input_path, "-map", f"0:{index}", "-c:s", "srt", srt_path],
-                capture_output=True, text=True
+                capture_output=True, text=True, startupinfo=startupinfo
             )
 
             if result.returncode == 0 and os.path.exists(srt_path):
@@ -142,7 +146,7 @@ class ConversionWorker(QtCore.QThread):
                 #video
                 "-c:v", "libx264", # use H.264 codec
                 "-preset", "medium", # balance between speed and quality
-                "-crf", "23",  #Constant Rate Factor lower = higher quality (18–23 typical) default 23, -> lower value, higher quality, Controls the target quality level on a scale of 0–51.
+                "-crf", "20",  #Constant Rate Factor lower = higher quality (18–23 typical) default 23, -> lower value, higher quality, Controls the target quality level on a scale of 0–51.
                 "-pix_fmt", "yuv420p",      # required for PS5
                 #audio
                 "-c:a", "aac", # use AAC codec
@@ -152,6 +156,8 @@ class ConversionWorker(QtCore.QThread):
             ]
 
             try:
+                startupinfo = self.define_start_info()
+
                 self.current_process = subprocess.Popen(
                     command,
                     stdout=subprocess.PIPE,
@@ -160,6 +166,7 @@ class ConversionWorker(QtCore.QThread):
                     bufsize=1,
                     encoding="utf-8",
                     errors="replace",
+                    startupinfo=startupinfo
                 )
 
                 total_secs, ffprobe_path = self.get_video_duration(path)
@@ -204,3 +211,11 @@ class ConversionWorker(QtCore.QThread):
                 self.message.emit(f"⚠️ Failed to start FFmpeg. Exception: {e}")
 
         self.finished.emit()
+
+
+    def define_start_info(self):
+        startupinfo = None
+        if os.name == "nt":  # Windows only
+            startupinfo = subprocess.STARTUPINFO()
+            startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        return startupinfo

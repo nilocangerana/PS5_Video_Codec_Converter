@@ -1,9 +1,15 @@
 import os
 import shutil
+import sys
 
 def get_ffmpeg_path():
+    if getattr(sys, 'frozen', False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(__file__)
+
     # Path to local ffmpeg binary
-    local_path = os.path.join(os.path.dirname(__file__), "bin", "ffmpeg.exe")
+    local_path = os.path.join(base_path, "bin", "ffmpeg.exe")
 
     # If local binary exists, use it
     if os.path.exists(local_path):
@@ -17,8 +23,13 @@ def get_ffmpeg_path():
     return None
 
 def get_ffprobe_path():
+    if getattr(sys, 'frozen', False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(__file__)
+        
     # Path to local ffmpeg binary
-    local_path = os.path.join(os.path.dirname(__file__), "bin", "ffprobe.exe")
+    local_path = os.path.join(base_path, "bin", "ffprobe.exe")
 
     # If local binary exists, use it
     if os.path.exists(local_path):
