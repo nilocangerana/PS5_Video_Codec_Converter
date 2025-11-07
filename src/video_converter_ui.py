@@ -1,0 +1,77 @@
+# pyuic6 -x ui/video_converter.ui -o src/video_converter_ui.py
+
+from PyQt6 import QtCore, QtGui, QtWidgets
+
+class Ui_Form(object):
+    def setupUi(self, Form):
+        Form.setObjectName("Form")
+        Form.resize(1052, 753)
+        self.verticalLayout_2 = QtWidgets.QVBoxLayout(Form)
+        self.verticalLayout_2.setObjectName("verticalLayout_2")
+        self.verticalLayout = QtWidgets.QVBoxLayout()
+        self.verticalLayout.setObjectName("verticalLayout")
+        self.horizontalLayout = QtWidgets.QHBoxLayout()
+        self.horizontalLayout.setObjectName("horizontalLayout")
+        self.selectVideoButton = QtWidgets.QPushButton(parent=Form)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Maximum, QtWidgets.QSizePolicy.Policy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.selectVideoButton.sizePolicy().hasHeightForWidth())
+        self.selectVideoButton.setSizePolicy(sizePolicy)
+        self.selectVideoButton.setMinimumSize(QtCore.QSize(140, 30))
+        self.selectVideoButton.setObjectName("selectVideoButton")
+        self.horizontalLayout.addWidget(self.selectVideoButton)
+        self.convertButton = QtWidgets.QPushButton(parent=Form)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Maximum, QtWidgets.QSizePolicy.Policy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.convertButton.sizePolicy().hasHeightForWidth())
+        self.convertButton.setSizePolicy(sizePolicy)
+        self.convertButton.setMinimumSize(QtCore.QSize(140, 30))
+        self.convertButton.setObjectName("convertButton")
+        self.horizontalLayout.addWidget(self.convertButton)
+        spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
+        self.horizontalLayout.addItem(spacerItem)
+        self.verticalLayout.addLayout(self.horizontalLayout)
+        self.tableVideoFiles = QtWidgets.QTableWidget(parent=Form)
+        self.tableVideoFiles.setObjectName("tableVideoFiles")
+        self.tableVideoFiles.setColumnCount(0)
+        self.tableVideoFiles.setRowCount(0)
+        self.verticalLayout.addWidget(self.tableVideoFiles)
+        spacerItem1 = QtWidgets.QSpacerItem(20, 5, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
+        self.verticalLayout.addItem(spacerItem1)
+        self.label = QtWidgets.QLabel(parent=Form)
+        self.label.setMinimumSize(QtCore.QSize(0, 0))
+        font = QtGui.QFont()
+        font.setPointSize(10)
+        font.setBold(True)
+        font.setWeight(75)
+        self.label.setFont(font)
+        self.label.setObjectName("label")
+        self.verticalLayout.addWidget(self.label)
+        self.textLog = QtWidgets.QTextEdit(parent=Form)
+        self.textLog.setObjectName("textLog")
+        self.verticalLayout.addWidget(self.textLog)
+        self.verticalLayout.setStretch(1, 2)
+        self.verticalLayout.setStretch(4, 1)
+        self.verticalLayout_2.addLayout(self.verticalLayout)
+
+        self.retranslateUi(Form)
+        QtCore.QMetaObject.connectSlotsByName(Form)
+
+    def retranslateUi(self, Form):
+        _translate = QtCore.QCoreApplication.translate
+        Form.setWindowTitle(_translate("Form", "PS5 Video Codec Converter"))
+        self.selectVideoButton.setText(_translate("Form", "Select Videos"))
+        self.convertButton.setText(_translate("Form", "Convert to PS5 Codec"))
+        self.label.setText(_translate("Form", "Log"))
+
+
+if __name__ == "__main__":
+    import sys
+    app = QtWidgets.QApplication(sys.argv)
+    Form = QtWidgets.QWidget()
+    ui = Ui_Form()
+    ui.setupUi(Form)
+    Form.show()
+    sys.exit(app.exec())
